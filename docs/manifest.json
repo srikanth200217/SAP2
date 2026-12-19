@@ -1,0 +1,9 @@
+{
+  "name": "SAP Excel Workbook Transformer",
+  "short_name": "SAP Transformer",
+  "description": "Transform SAP ATC Excel workbooks locally in your browser with full privacy.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#1e60d5"
+}

@@ -1,0 +1,22 @@
+[project]
+name = "sap-excel-transformer"
+version = "0.1.0"
+description = "Local web application for deterministic SAP ATC Excel workbook transformations"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "openpyxl>=3.1.5",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

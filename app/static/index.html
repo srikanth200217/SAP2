@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAP Excel Workbook Transformer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-label="Upload and Transform Workbook">
+      <h1 class="card-title">Upload &amp; Transform Workbook</h1>
+
+      <div class="section-label">STEP 1 / UPLOAD</div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload Excel workbook">
+        <input type="file" id="fileInput" accept=".xlsx" hidden />
+        <div class="xlsx-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="9.5" y1="12.5" x2="14.5" y2="17.5" />
+            <line x1="14.5" y1="12.5" x2="9.5" y2="17.5" />
+          </svg>
+        </div>
+        <p class="dropzone-title">Upload Excel Workbook (.xlsx)</p>
+        <p class="dropzone-hint">Drag &amp; drop file here or click to browse</p>
+      </div>
+
+      <div class="file-row hidden" id="fileRow">
+        <div class="file-info">
+          <span class="file-badge-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="9.5" y1="12.5" x2="14.5" y2="17.5" />
+              <line x1="14.5" y1="12.5" x2="9.5" y2="17.5" />
+            </svg>
+          </span>
+          <div class="file-meta-wrap">
+            <div class="file-name" id="fileName"></div>
+            <div class="file-sub">
+              <span id="fileSize"></span>
+              <span class="status-chip chip-ready" id="fileBadge">✓ Ready</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="remove-btn" id="removeBtn">Remove file</button>
+      </div>
+
+      <div class="alert alert-error hidden" id="globalError" role="alert"></div>
+
+      <!-- Optional overwrite confirmation shown only if target sheet(s) already exist -->
+      <div class="conflict-box hidden" id="conflictBox">
+        <p class="conflict-text" id="conflictText"></p>
+        <label class="checkbox-row">
+          <input type="checkbox" id="replaceCheckbox" />
+          <span id="replaceLabel">Replace existing sheet(s) in the output copy</span>
+        </label>
+        <button type="button" class="btn-primary btn-block" id="transformBtn" disabled>
+          Transform Workbook (.xlsx)
+        </button>
+      </div>
+
+      <!-- Transformation Status -->
+      <div class="status-block hidden" id="statusBlock">
+        <div class="section-label">TRANSFORMATION STATUS</div>
+        <div class="status-center">
+          <span class="status-pill pill-working" id="statusPill">
+            <span class="spinner" id="statusSpinner" aria-hidden="true"></span>
+            <span id="statusPillText">Transforming workbook...</span>
+          </span>
+          <p class="status-desc" id="statusDesc"></p>
+        </div>
+        <div class="alert alert-warning hidden" id="warningsBox"></div>
+      </div>
+
+      <!-- Step 2 / Download -->
+      <div class="download-block hidden" id="downloadBlock">
+        <div class="section-label">STEP 2 / DOWNLOAD</div>
+        <button type="button" class="btn-primary btn-block btn-download" id="downloadBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download Transformed Workbook (.xlsx)</span>
+        </button>
+        <div class="download-meta">
+          <div class="output-file" id="outputFilename"></div>
+          <div class="privacy-note">Files stay 100% local on your machine. Original workbook is never modified.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
