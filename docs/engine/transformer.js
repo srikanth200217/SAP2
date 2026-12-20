@@ -831,10 +831,13 @@
       zip.file(path, xml);
     }
 
+    const XLSX_MIME =
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     const isNode = typeof process !== "undefined" && Boolean(process.versions && process.versions.node);
     const outType = isNode ? "nodebuffer" : "blob";
     const outputData = await zip.generateAsync({
       type: outType,
+      mimeType: XLSX_MIME,
       compression: "DEFLATE",
       compressionOptions: { level: 6 },
     });

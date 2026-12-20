@@ -2,6 +2,8 @@
   "use strict";
 
   const MAX_UPLOAD_BYTES = 50 * 1024 * 1024; // 50 MB client-side guard
+  const XLSX_MIME =
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
   const state = {
     inspected: null,
@@ -206,16 +208,22 @@
 
   function triggerDownload() {
     if (!state.outputBlob || !state.outputFilename) return;
-    const url = URL.createObjectURL(state.outputBlob);
+    // Always enforce the official .xlsx MIME type so mobile browsers don't rename it to .zip
+    const xlsxBlob =
+      state.outputBlob.type === XLSX_MIME
+        ? state.outputBlob
+        : new Blob([state.outputBlob], { type: XLSX_MIME });
+    const url = URL.createObjectURL(xlsxBlob);
     const link = document.createElement("a");
     link.href = url;
     link.download = state.outputFilename;
+    link.type = XLSX_MIME;
     link.rel = "noopener";
     document.body.appendChild(link);
     link.click();
     link.remove();
     // Generous delay for iOS Safari / mobile browsers to complete save
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
   // Event bindings
